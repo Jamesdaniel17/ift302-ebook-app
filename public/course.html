@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title id="page-title">Course — eBook Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <span class="brand-icon">📚</span>
+        <span class="brand-text">Course <strong>Library</strong></span>
+      </a>
+      <a href="admin.html" class="nav-admin-link">Admin →</a>
+    </div>
+  </nav>
+
+  <header class="hero hero-compact">
+    <div class="hero-inner">
+      <a href="index.html" class="back-link">← All Courses</a>
+      <p class="hero-eyebrow" id="course-code">Loading…</p>
+      <h1 class="hero-title" id="course-title-heading"><span class="hero-sub">&nbsp;</span></h1>
+      <p class="hero-desc" id="course-description"></p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" id="doc-count">0</span><span class="stat-label">Documents</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="search-bar-wrap">
+    <div class="search-inner">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="Search materials by title or topic…" autocomplete="off"/>
+    </div>
+  </section>
+
+  <main class="materials-section">
+    <div class="container">
+      <h2 class="section-heading">Materials</h2>
+      <div class="grid" id="books-grid"></div>
+
+      <div class="empty-state" id="empty-state" style="display:none;">
+        <div class="empty-icon">📭</div>
+        <p class="empty-title">No materials uploaded yet.</p>
+        <p class="empty-hint">The admin can upload PDFs from the <a href="admin.html">Admin page</a>.</p>
+      </div>
+      <div class="no-results" id="no-results" style="display:none;">
+        <p>No materials match your search.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Course Library · &copy; <span id="yr"></span></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

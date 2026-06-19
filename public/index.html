@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Course Library — eBook Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <span class="brand-icon">📚</span>
+        <span class="brand-text">Course <strong>Library</strong></span>
+      </a>
+      <a href="admin.html" class="nav-admin-link">Admin →</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Computer Science Department</p>
+      <h1 class="hero-title">Your Courses,<br/><span class="hero-sub">All in One Shelf</span></h1>
+      <p class="hero-desc">Pick a course below to browse and download its lecture notes, slides, past questions, and more.</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" id="course-count">0</span><span class="stat-label">Courses</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" id="total-docs">0</span><span class="stat-label">Documents</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">Free</span><span class="stat-label">Access</span></div>
+      </div>
+    </div>
+    <div class="hero-gfx" aria-hidden="true">
+      <div class="spine s1"></div>
+      <div class="spine s2"></div>
+      <div class="spine s3"></div>
+      <div class="spine s4"></div>
+      <div class="spine s5"></div>
+    </div>
+  </header>
+
+  <section class="search-bar-wrap">
+    <div class="search-inner">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="Search courses by code or title…" autocomplete="off"/>
+    </div>
+  </section>
+
+  <main class="materials-section">
+    <div class="container">
+      <h2 class="section-heading">All Courses</h2>
+      <div class="grid course-grid" id="courses-grid"></div>
+
+      <div class="empty-state" id="empty-state" style="display:none;">
+        <div class="empty-icon">🗂️</div>
+        <p class="empty-title">No courses yet.</p>
+        <p class="empty-hint">The admin can add a course from the <a href="admin.html">Admin page</a>.</p>
+      </div>
+      <div class="no-results" id="no-results" style="display:none;">
+        <p>No courses match your search.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Course Library · &copy; <span id="yr"></span></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

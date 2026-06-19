@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin — Course Library</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="admin-body">
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <span class="brand-icon">📚</span>
+        <span class="brand-text">Course <strong>Library</strong> · Admin</span>
+      </a>
+      <a href="index.html" class="nav-admin-link">← Back to Site</a>
+    </div>
+  </nav>
+
+  <!-- LOGIN GATE -->
+  <div class="admin-gate" id="admin-gate">
+    <div class="gate-card">
+      <div class="gate-icon">🔐</div>
+      <h2 class="gate-title">Admin Access</h2>
+      <p class="gate-hint">Enter the admin password to manage courses and materials.</p>
+      <input type="password" id="pw-input" class="gate-input" placeholder="Password" autocomplete="current-password"/>
+      <button class="btn-primary" id="pw-btn" onclick="checkPassword()">Unlock</button>
+      <p class="gate-error" id="pw-error"></p>
+      <p class="gate-note">Default password: <code>changeme123</code> — set via <code>ADMIN_PASSWORD</code> env var on the server</p>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD -->
+  <main class="admin-main" id="admin-main" style="display:none;">
+    <div class="container">
+
+      <div class="admin-header">
+        <h1 class="admin-title">Admin Dashboard</h1>
+        <button class="btn-danger" onclick="logoutAdmin()">Log Out</button>
+      </div>
+
+      <!-- TABS -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="courses-tab" onclick="switchTab('courses-tab')">Courses</button>
+        <button class="tab-btn" data-tab="upload-tab" onclick="switchTab('upload-tab')">Upload Material</button>
+      </div>
+
+      <!-- COURSES TAB -->
+      <section class="tab-panel" id="courses-tab">
+
+        <div class="upload-card">
+          <h2 class="upload-heading">Add a New Course</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="course-code">Course Code <span class="req">*</span></label>
+              <input type="text" id="course-code" placeholder="e.g. IFT 302"/>
+            </div>
+            <div class="form-group">
+              <label for="course-title">Course Title <span class="req">*</span></label>
+              <input type="text" id="course-title" placeholder="e.g. Software Engineering"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="course-desc">Description (optional)</label>
+            <textarea id="course-desc" rows="2" placeholder="Brief note about this course…"></textarea>
+          </div>
+          <button class="btn-primary" id="course-btn" onclick="createCourse()">Add Course</button>
+          <p class="upload-feedback" id="course-feedback"></p>
+        </div>
+
+        <section class="manage-section">
+          <h2 class="upload-heading">Existing Courses</h2>
+          <div id="manage-courses-list"></div>
+          <div class="empty-state" id="admin-courses-empty" style="display:none;">
+            <div class="empty-icon">🗂️</div>
+            <p class="empty-title">No courses yet. Add one above.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- UPLOAD TAB -->
+      <section class="tab-panel" id="upload-tab" style="display:none;">
+
+        <div class="upload-card">
+          <h2 class="upload-heading">Upload New Material</h2>
+
+          <div class="form-group">
+            <label for="mat-course">Course <span class="req">*</span></label>
+            <select id="mat-course"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="mat-title">Title <span class="req">*</span></label>
+            <input type="text" id="mat-title" placeholder="e.g. Week 3 – Data Structures Slides"/>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="mat-category">Category</label>
+              <select id="mat-category">
+                <option value="Lecture Notes">Lecture Notes</option>
+                <option value="Slides">Slides</option>
+                <option value="Past Questions">Past Questions</option>
+                <option value="Assignments">Assignments</option>
+                <option value="Reference">Reference</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mat-week">Week / Unit (optional)</label>
+              <input type="text" id="mat-week" placeholder="e.g. Week 5"/>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="mat-desc">Short Description (optional)</label>
+            <textarea id="mat-desc" rows="2" placeholder="Brief note about this material…"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>PDF File <span class="req">*</span></label>
+            <div class="drop-zone" id="drop-zone">
+              <input type="file" id="file-input" accept="application/pdf" style="display:none;" onchange="handleFileSelect(event)"/>
+              <div class="drop-inner" onclick="document.getElementById('file-input').click()">
+                <span class="drop-icon">📄</span>
+                <p class="drop-text">Click to choose a PDF, or drag & drop here</p>
+                <p class="drop-sub" id="file-name-display">No file selected</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-primary btn-upload" id="upload-btn" onclick="uploadMaterial()">Upload Material</button>
+          <p class="upload-feedback" id="upload-feedback"></p>
+        </div>
+
+        <section class="manage-section">
+          <h2 class="upload-heading">Uploaded Materials</h2>
+          <div class="form-group" style="max-width:300px;">
+            <label for="filter-course">Filter by course</label>
+            <select id="filter-course" onchange="renderManageMaterials()"></select>
+          </div>
+          <div id="manage-materials-list"></div>
+          <div class="empty-state" id="admin-materials-empty" style="display:none;">
+            <div class="empty-icon">📭</div>
+            <p class="empty-title">No materials uploaded yet.</p>
+          </div>
+        </section>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Course Library Admin · &copy; <span id="yr"></span></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
